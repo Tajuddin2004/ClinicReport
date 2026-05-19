@@ -1,0 +1,327 @@
+/* ═══════════════════════════════════════════════════════════
+   CLINIC REPORT — SIDEBAR (Glassmorphism, Theme-Aware)
+   Full mobile drawer support
+   ═══════════════════════════════════════════════════════════ */
+
+.sidebar {
+    position: fixed;
+    left: 0; top: 0;
+    width: 260px;
+    height: 100vh;
+    background: var(--sidebar-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-right: 1px solid var(--sidebar-border);
+    box-shadow: 4px 0 24px rgba(0,0,0,0.08);
+    padding: 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Inter', -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                background 0.4s ease, border-color 0.4s ease;
+    overflow: hidden;
+}
+
+/* ── Decorative top accent bar ── */
+.sidebar::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #6366f1, #8b5cf6, #ec4899);
+    z-index: 2;
+}
+
+/* ── Mobile: close button (hidden on desktop) ── */
+.sidebar-close-btn {
+    display: none;
+    position: absolute;
+    top: 14px; right: 14px;
+    width: 32px; height: 32px;
+    border: none; border-radius: 8px;
+    background: var(--glass-bg);
+    color: var(--text-secondary);
+    font-size: 14px; cursor: pointer;
+    align-items: center; justify-content: center;
+    z-index: 3; transition: all 0.2s;
+}
+.sidebar-close-btn:hover { background: var(--card-hover-bg); color: var(--text-primary); }
+
+/* ── Logo ── */
+.sidebar-logo {
+    padding: 28px 24px 20px;
+    border-bottom: 1px solid var(--sidebar-border);
+    flex-shrink: 0;
+}
+
+.sidebar-logo h1 {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    letter-spacing: -0.02em;
+}
+
+.sidebar-logo h1 i {
+    font-size: 22px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.sidebar-logo .logo-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-top: 4px;
+    margin-left: 32px;
+    letter-spacing: 0.03em;
+}
+
+/* ── Nav ── */
+.sidebar-nav {
+    padding: 16px 12px;
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.sidebar-nav::-webkit-scrollbar { width: 0; }
+
+.nav-section-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 12px 12px 6px;
+    display: block;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    margin-bottom: 2px;
+    border-radius: 10px;
+    color: var(--nav-text);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    transition: all 0.2s cubic-bezier(0.4,0,0.2,1);
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-item::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, #6366f1, #8b5cf6);
+    border-radius: 0 2px 2px 0;
+    transform: scaleY(0);
+    transition: transform 0.2s ease;
+}
+
+.nav-item:hover {
+    background: var(--nav-hover-bg);
+    color: var(--brand);
+    transform: translateX(2px);
+}
+
+.nav-item.active {
+    background: var(--nav-active-bg);
+    color: var(--nav-active-text);
+    font-weight: 600;
+}
+
+.nav-item.active::before { transform: scaleY(1); }
+
+.nav-item i {
+    width: 18px;
+    text-align: center;
+    font-size: 15px;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+.nav-item:hover i { transform: scale(1.15); }
+
+/* ── Footer ── */
+.sidebar-footer {
+    padding: 16px;
+    border-top: 1px solid var(--sidebar-border);
+    flex-shrink: 0;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: all 0.2s ease;
+}
+
+.user-info:hover { background: var(--card-hover-bg); }
+
+.user-avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-weight: 700; font-size: 15px; flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(99,102,241,0.4);
+}
+
+.user-details { flex: 1; min-width: 0; }
+
+.user-name {
+    font-weight: 700; font-size: 13px;
+    color: var(--text-primary);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+.user-role {
+    font-size: 11px; color: var(--text-muted);
+    text-transform: capitalize; margin-top: 1px;
+}
+
+.logout-btn {
+    color: #ef4444; cursor: pointer; padding: 7px;
+    border-radius: 8px; transition: all 0.2s;
+    text-decoration: none; display: inline-flex;
+    align-items: center; justify-content: center; flex-shrink: 0;
+}
+.logout-btn:hover { background: rgba(239,68,68,0.12); transform: scale(1.1); }
+
+/* ── Main content offset ── */
+.main-content, .main-wrapper {
+    margin-left: 260px;
+    padding: 32px;
+    min-height: 100vh;
+    position: relative;
+    z-index: 1;
+}
+
+/* ══════════════════════════════════════════════════════
+   HAMBURGER BUTTON (mobile only)
+   ══════════════════════════════════════════════════════ */
+.sidebar-hamburger {
+    display: none;          /* hidden on desktop */
+    position: fixed;
+    top: 14px; left: 14px;
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: var(--text-primary);
+    font-size: 17px;
+    cursor: pointer;
+    z-index: 1100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+    align-items: center; justify-content: center;
+    transition: all 0.2s ease;
+}
+.sidebar-hamburger:hover {
+    background: var(--card-hover-bg);
+    transform: scale(1.05);
+}
+
+/* ── Overlay backdrop ── */
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    backdrop-filter: blur(2px);
+    z-index: 999;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+.sidebar-overlay.is-visible {
+    display: block;
+    opacity: 1;
+}
+
+/* ── Prevent body scroll when sidebar open on mobile ── */
+body.sidebar-open { overflow: hidden; }
+
+
+/* ══════════════════════════════════════════════════════
+   RESPONSIVE BREAKPOINTS
+   ══════════════════════════════════════════════════════ */
+
+/* ── Tablet (769px – 1024px) ── */
+@media (max-width: 1024px) {
+    .sidebar { width: 240px; }
+    .main-content, .main-wrapper { margin-left: 240px; padding: 24px; }
+}
+
+/* ── Mobile (≤768px): sidebar becomes a sliding drawer ── */
+@media (max-width: 768px) {
+    /* Show hamburger */
+    .sidebar-hamburger {
+        display: flex;
+    }
+
+    /* Show close button inside sidebar */
+    .sidebar-close-btn {
+        display: flex;
+    }
+
+    /* Sidebar starts hidden off-screen to the LEFT */
+    .sidebar {
+        transform: translateX(-100%);
+        width: 260px;
+        box-shadow: none;
+        z-index: 1050;
+    }
+
+    /* Slide in when open */
+    .sidebar.is-open {
+        transform: translateX(0);
+        box-shadow: 8px 0 40px rgba(0,0,0,0.25);
+    }
+
+    /* Main content uses full width */
+    .main-content, .main-wrapper {
+        margin-left: 0;
+        padding: 16px;
+        padding-top: 70px; /* space for hamburger button */
+    }
+
+    /* Overlay becomes active */
+    .sidebar-overlay {
+        display: block;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+    }
+    .sidebar-overlay.is-visible {
+        opacity: 1;
+        pointer-events: all;
+    }
+}
+
+/* ── Small mobile (≤480px) ── */
+@media (max-width: 480px) {
+    .main-content, .main-wrapper {
+        padding: 12px;
+        padding-top: 66px;
+    }
+    .sidebar { width: 80vw; max-width: 280px; }
+}

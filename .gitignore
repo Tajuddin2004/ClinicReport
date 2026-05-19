@@ -1,0 +1,27 @@
+# Dependencies
+/vendor/
+
+# Environment & Config
+config/database.php
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Uploads (user content)
+public/uploads/*
+!public/uploads/.gitkeep
+public/qr-codes/*
+public/qr_codes/*
+
+# Logs
+*.log
+
+# Test files
+test-sms.php
