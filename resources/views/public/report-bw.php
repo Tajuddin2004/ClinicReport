@@ -513,8 +513,9 @@
                 <div class="footer-qr">
                     <?php if (!empty($report['verification_token'])): ?>
                         <?php
-                        // Use BASE_URL (from config) — never HTTP_HOST which can be spoofed
-                        $publicUrl = BASE_URL . '/view-report/' . $report['verification_token'];
+                        // Use full app URL from config for QR code
+                        $appConfig = require CONFIG_PATH . '/app.php';
+                        $publicUrl = $appConfig['url'] . '/view-report/' . $report['verification_token'];
                         $qrCodeUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=80x80&data=' . urlencode($publicUrl);
                         ?>
                         <img src="<?= $qrCodeUrl ?>" alt="Verification QR">
