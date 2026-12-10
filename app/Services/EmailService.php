@@ -9,9 +9,9 @@ class EmailService
     // Gmail SMTP Configuration
     private static $smtpHost = 'smtp.gmail.com';
     private static $smtpPort = 587;
-    private static $smtpUsername = 'yourbuddytazx@gmail.com';
-    private static $smtpPassword = 'evxtwnlkytlqcqdf';
-    private static $fromEmail = 'yourbuddytazx@gmail.com';
+    private static $smtpUsername = '';
+    private static $smtpPassword = '';
+    private static $fromEmail = '';
     private static $fromName = 'Pathology Clinic';
 
     /**
