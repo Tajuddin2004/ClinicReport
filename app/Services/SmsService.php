@@ -13,8 +13,8 @@ class SmsService
 {
     // ── SMS Gate Cloud Configuration ─────────────────────────────────────
     private static $baseUrl  = 'https://api.sms-gate.app';
-    private static $login    = 'Y2ADQ-';
-    private static $password = '3yzuccdtu1gnpc';
+    private static $login    = '';
+    private static $password = '';
     
     /**
      * Send report notification SMS to patient
